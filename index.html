@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>身だしなみチェックゲーム（ゲンゾー＆ピノ）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="hero">
+      <h1>身だしなみチェック</h1>
+      <p class="subtitle">男性向け・即NG方式（スマホ向け）</p>
+    </header>
+
+    <section class="character-strip">
+      <div class="character-card">
+        <img id="genzoImage" src="assets/genzo.png" alt="ゲンゾー" />
+        <p>ゲンゾー</p>
+      </div>
+      <div class="character-card">
+        <img id="pinoImage" src="assets/pino.png" alt="ピノ" />
+        <p>ピノ</p>
+      </div>
+    </section>
+
+    <section class="dialogue" id="dialogueBox">
+      <p class="speaker" id="speaker">ゲンゾー</p>
+      <p class="line" id="line">オレはゲンゾー。これから身だしなみをチェックする。</p>
+    </section>
+
+    <section class="panel" id="startPanel">
+      <h2>チェックを始める前に</h2>
+      <ul>
+        <li>このチェックは「YESで即NG」の方式です。</li>
+        <li>1つでも該当したら、その時点で「要改善」です。</li>
+        <li>最後に、該当した項目だけ改善アドバイスが表示されます。</li>
+      </ul>
+      <button class="btn primary" id="startBtn">チェック開始</button>
+    </section>
+
+    <section class="panel hidden" id="quizPanel">
+      <div class="progress-wrap">
+        <p id="progressText">1 / 40</p>
+        <progress id="progressBar" value="0" max="100"></progress>
+      </div>
+      <h2 id="questionCategory">カテゴリ</h2>
+      <p id="questionText">設問文</p>
+
+      <div class="btn-row">
+        <button class="btn danger" id="yesBtn">YES（当てはまる）</button>
+        <button class="btn success" id="noBtn">NO（当てはまらない）</button>
+      </div>
+      <small>※ YESでその項目はNGとして記録されます。</small>
+    </section>
+
+    <section class="panel hidden" id="resultPanel">
+      <h2>判定結果</h2>
+      <p class="result-badge" id="resultBadge"></p>
+      <p id="resultComment"></p>
+
+      <div id="fatalBlock" class="fatal hidden">
+        <h3>致命的NGあり</h3>
+        <p>においに関する重要ポイントが検出されました。最優先で改善しましょう。</p>
+      </div>
+
+      <div class="advice" id="adviceBlock"></div>
+
+      <div class="cta">
+        <h3>ピノからのメッセージ</h3>
+        <p id="pinoMessage"></p>
+        <a class="btn primary" id="ctaLink" href="https://example.com" target="_blank" rel="noopener noreferrer">
+          入倉結婚相談所のサポートを見る
+        </a>
+        <p class="note">※ URLは実運用時に変更してください。</p>
+      </div>
+
+      <button class="btn" id="restartBtn">もう一度チェックする</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
